@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-google-blue: #4285F4;
+  --color-google-red: #EA4335;
+  --color-google-yellow: #FBBC05;
+  --color-google-green: #34A853;
+  --color-ui-bg: #050505;
+  --color-ui-accent: #3b82f6;
+  
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-grid-drift: grid-drift 20s linear infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 40px; }
+}
+
+@layer base {
+  body {
+    @apply bg-ui-bg text-white overflow-hidden selection:bg-ui-accent/30;
+    font-family: var(--font-sans);
+  }
+}
+
+.glow-blue { filter: drop-shadow(0 0 20px rgba(66, 133, 244, 0.5)); }
+.glow-accent { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.5)); }
+
+.glass-morphism {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.perspective-grid {
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px), 
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hud-bracket-tl { @apply absolute top-0 left-0 p-4; }
+.hud-bracket-tr { @apply absolute top-0 right-0 p-4; }
+.hud-bracket-bl { @apply absolute bottom-0 left-0 p-4; }
+.hud-bracket-br { @apply absolute bottom-0 right-0 p-4; }
